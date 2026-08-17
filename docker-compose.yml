@@ -1,0 +1,23 @@
+services:
+  deepseek-harness:
+    build:
+      context: .
+      additional_contexts:
+        dsh_source: "${DSH_SOURCE}"
+
+    image: deepseek-harness:local
+    container_name: deepseek-harness
+
+    ports:
+      - "127.0.0.1:3080:3080"
+      - "127.0.0.1:6000:6000"
+
+    volumes:
+      - "./projects:/home/node"
+      - "dsh-home:/home/node/.dsh"
+
+    stdin_open: true
+    tty: true
+
+volumes:
+  dsh-home:
